@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2 class="mb-4 text-orange">Productos Archivados</h2>
+
+{% for producto in productos %}
+  <div class="card card-inactivo mb-3">
+    <div class="card-body">
+      <h5 class="card-title">{{ producto.nombre }}</h5>
+      <p class="card-text">{{ producto.descripcion }}</p>
+      <form method="post" action="{% url 'producto_reactivar' producto.id %}">
+        {% csrf_token %}
+        <button class="btn btn-success btn-sm">Reactivar</button>
+      </form>
+    </div>
+  </div>
+{% empty %}
+  <p class="text-muted">No hay productos archivados.</p>
+{% endfor %}
+
+{% endblock %}

@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2 class="fw-bold mb-4 section-animate">📊 Cierres</h2>
+
+<div class="row g-4 section-animate">
+  <!-- 🔹 Cierre Diario -->
+  <div class="col-md-6">
+    <div class="card card-elevated p-4 hover-float">
+      <h5 class="mb-2 text-orange">Cierre Diario — {{ hoy }}</h5>
+      <div class="d-flex justify-content-between mb-2">
+        <div><span class="badge bg-dark">Ventas</span> <strong>{{ ventas_hoy_count }}</strong></div>
+        <div><span class="badge bg-orange">Total</span> <strong>${{ total_hoy }}</strong></div>
+      </div>
+      <hr>
+      <h6 class="text-muted">Por método</h6>
+      <ul class="list-group list-group-flush">
+        {% for m in por_metodo_hoy %}
+        <li class="list-group-item d-flex justify-content-between">
+          <span>{{ m.metodo_pago|title }}</span><strong>${{ m.monto|default:0 }}</strong>
+        </li>
+        {% empty %}
+        <li class="list-group-item text-muted">Sin datos</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  <!-- 🔸 Cierre Mensual -->
+  <div class="col-md-6">
+    <div class="card card-elevated p-4 hover-float">
+      <h5 class="mb-2 text-orange">Cierre Mensual — Desde {{ inicio_mes }} a {{ hoy }}</h5>
+      <div class="d-flex justify-content-between mb-2">
+        <div><span class="badge bg-dark">Ventas</span> <strong>{{ ventas_mes_count }}</strong></div>
+        <div><span class="badge bg-orange">Total</span> <strong>${{ total_mes }}</strong></div>
+      </div>
+      <hr>
+      <h6 class="text-muted">Por método</h6>
+      <ul class="list-group list-group-flush">
+        {% for m in por_metodo_mes %}
+        <li class="list-group-item d-flex justify-content-between">
+          <span>{{ m.metodo_pago|title }}</span><strong>${{ m.monto|default:0 }}</strong>
+        </li>
+        {% empty %}
+        <li class="list-group-item text-muted">Sin datos</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- 🏆 Top productos del mes -->
+<div class="card card-elevated p-4 mt-4 section-animate hover-float">
+  <h5 class="mb-3 text-orange">Top productos del mes</h5>
+  <div class="table-responsive">
+    <table class="table align-middle table-bordered">
+      <thead class="table-light">
+        <tr>
+          <th>Producto</th>
+          <th class="text-end">Cantidad</th>
+          <th class="text-end">Ingresos</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in top_productos %}
+        <tr>
+          <td>{{ t.producto__nombre }}</td>
+          <td class="text-end">{{ t.cantidad }}</td>
+          <td class="text-end">${{ t.ingresos }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="3" class="text-center text-muted">Sin datos</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

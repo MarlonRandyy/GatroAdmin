@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Datos del Restaurante</h2>
+<form method="post" enctype="multipart/form-data" class="card p-3">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn btn-primary">Guardar</button>
+</form>
+{% if restaurante %}
+<div class="card mt-3 p-3">
+  <h5>Vista previa factura</h5>
+  <p class="mb-0"><strong>{{ restaurante.nombre }}</strong> — {{ restaurante.ubicacion }} — {{ restaurante.telefono }}</p>
+  <small>RIF/NIT: {{ restaurante.rif_o_nit }}</small>
+</div>
+{% endif %}
+{% endblock %}

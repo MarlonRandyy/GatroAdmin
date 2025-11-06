@@ -1,0 +1,228 @@
+/*  VARIABLES BASE DE COLOR Y ESTILO */
+:root {
+  --orange: #ff7a00;           /* Naranja principal */
+  --orange-2: #ff8d24;         /* Naranja secundario para hover */
+  --dark-bg: #0f0f0f;          /* Fondo oscuro para login */
+  --light-glass: rgba(255, 255, 255, 0.8);  /* Fondo translúcido tipo glass */
+  --border-glass: rgba(255, 255, 255, 0.6); /* Borde translúcido */
+}
+
+/*  TIPOGRAFÍA Y RESET GENERAL */
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f8f9fa;
+  margin: 0;
+  padding: 0;
+}
+
+/*  NAVBAR CON DEGRADADO NARANJA */
+.nav-orange {
+  background: linear-gradient(90deg, var(--orange), var(--orange-2));
+}
+
+/*  TARJETAS CON EFECTO GLASSMORPHISM */
+.glass-card {
+  backdrop-filter: blur(6px);
+  background: var(--light-glass);
+  border: 1px solid var(--border-glass);
+  border-radius: 12px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/*  BOTÓN NARANJA CON TRANSICIÓN SUAVE */
+.btn-orange {
+  background: var(--orange);
+  border: none;
+  color: white;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.btn-orange:hover {
+  background: var(--orange-2);
+}
+
+/*  BOTÓN CON GLOW Y EFECTO DE HOVER */
+.btn-orange-glow {
+  background: var(--orange);
+  color: white;
+  border: none;
+  font-weight: bold;
+  box-shadow: 0 0 10px rgba(255, 122, 0, 0.6);
+  transition: all 0.3s ease;
+}
+
+.btn-orange-glow:hover {
+  background: var(--orange-2);
+  box-shadow: 0 0 20px rgba(255, 141, 36, 0.8);
+  transform: translateY(-2px);
+}
+
+/*  IMÁGENES DE PRODUCTO AJUSTADAS Y REDONDEADAS */
+.product-card-img {
+  object-fit: cover;
+  height: 160px;
+  border-radius: 8px;
+}
+
+/*  EFECTO FLOTANTE AL PASAR EL MOUSE */
+.hover-float {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hover-float:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+/*  ANIMACIÓN DE APARICIÓN SUAVE */
+.fade-in {
+  animation: fade 0.4s ease both;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+/*  ANIMACIÓN PARA SECCIONES AL CARGAR */
+.section-animate {
+  animation: sectionFade 0.6s ease-in-out both;
+}
+
+@keyframes sectionFade {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/*  BOTÓN FLOTANTE DE ACCIÓN (FAB) */
+.fab {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--orange);
+  color: #fff;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  text-decoration: none;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  font-size: 24px;
+  z-index: 1000;
+}
+
+.fab:hover {
+  background: var(--orange-2);
+}
+
+/* 🏷 BADGE NARANJA */
+.badge.bg-orange {
+  background: var(--orange);
+}
+
+/*  TARJETAS ELEVADAS CON BORDE DINÁMICO */
+.card-elevated {
+  border: 2px solid transparent;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(8px);
+  transition: border 0.3s ease, transform 0.3s ease;
+  border-radius: 12px;
+}
+
+.card-elevated:hover {
+  border: 2px solid var(--orange);
+  transform: scale(1.02);
+}
+
+/*  FONDO OSCURO PARA LOGIN CON GRADIENTE */
+body.login-page {
+  background: linear-gradient(135deg, var(--dark-bg), #fffdfd);
+  color: #fff;
+}
+
+/* BOTONES DE HOME CON ESTILO INTENSO */
+.btn-orange-glow {
+  background: var(--orange);
+  color: white;
+  font-weight: 600;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  box-shadow: 0 0 12px rgba(255, 122, 0, 0.6);
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-orange-glow:hover {
+  background: var(--orange-2);
+  box-shadow: 0 0 20px rgba(255, 141, 36, 0.8);
+  transform: translateY(-2px);
+}
+
+/*  ESTILO PARA ENLACES DE NAVBAR CON EFECTOS VISUALES */
+.navbar a {
+  color: white;
+  text-decoration: none;
+  padding: 10px 20px;
+  position: relative;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease-in-out;
+  overflow: hidden;
+  animation: navbarFade 0.6s ease forwards;
+  opacity: 0;
+}
+
+/*  LÍNEA DE ESCANEO AL HOVER */
+.navbar a::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--orange-2);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease-in-out;
+}
+
+.navbar a:hover::before {
+  transform: scaleX(1);
+}
+
+/*  GLOW Y FONDO CLARO AL HOVER */
+.navbar a:hover {
+  color: var(--dark-bg);
+  background-color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 12px rgba(255, 122, 0, 0.4);
+  border-radius: 6px;
+}
+
+/*  EFECTO DE CLICK CON REBOTE Y SOMBRA ROJA */
+.navbar a:active {
+  transform: scale(0.97);
+  box-shadow: 0 0 16px rgba(255, 0, 0, 0.6);
+  transition: transform 0.1s ease;
+}
+
+/*  ANIMACIÓN DE ENTRADA PARA ENLACES DE NAVBAR */
+@keyframes navbarFade {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+body::before {
+  content: "ESTILO ACTUALIZADO";
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  background: red;
+  color: white;
+  padding: 4px 8px;
+  z-index: 9999;
+}

@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="p-5 glass-card section-animate text-center">
+  <h1 class="display-5 fw-bold mb-3 text-dark">Bienvenido a <span style="color:var(--orange)">Gastro Admin</span></h1>
+  <p class="lead text-muted mb-4">Gestiona tu restaurante con estilo: Productos, Ventas y Facturas.</p>
+
+<div class="d-flex justify-content-center gap-4 mt-4">
+  <a href="{% url 'productos_list' %}" class="btn btn-orange-glow btn-lg d-flex align-items-center gap-2">
+     <span>Administrar Productos</span>
+  </a>
+  <a href="{% url 'ventas' %}" class="btn btn-orange-glow btn-lg d-flex align-items-center gap-2">
+     <span>Nueva Venta</span>
+  </a>
+</div>
+
+  <div class="mt-5 text-muted small">
+    <em>Tu restaurante merece una experiencia visual inolvidable.</em>
+  </div>
+</div>
+{% endblock %}

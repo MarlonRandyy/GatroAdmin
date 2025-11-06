@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<!-- Fondo oscuro con gradiente radial -->
+<body class="login-page">
+
+  <!-- Caja central con efecto glass y animación -->
+  <div class="d-flex justify-content-center align-items-center" style="min-height: 100vh;">
+    <div class="login-box fade-in">
+
+      <!-- Título provocador -->
+      <h1 class="text-center mb-2 text-orange">Gastro Admin</h1>
+      <h2 class="text-center text-muted mb-4" style="font-size: 0.9rem;">by MASSACRE STUDIO</h2>
+
+      <!-- Formulario de acceso -->
+      <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-orange-glow w-100 mt-3">ENTRAR</button>
+      </form>
+
+    </div>
+  </div>
+
+</body>
+{% endblock %}
